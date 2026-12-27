@@ -1,13 +1,13 @@
 {
-  "tag": "testing-0.18.5-rc1-d7ddb274f9a3",
-  "sha256": "1883581827da56c182f769b048ce72f8117944dd1c47f8e534a318c25691f12d",
+  "tag": "testing-0.19.0-rc1-d6cdd8df5c6e",
+  "sha256": "4e8cb01c75ef8fddeccc4b406af8e86397d9ee4974f49fc207f955113083f647",
   "primaryFingerprint": "4A5257DA36C1DD201DD5725A7D02DF8EE817027D",
   "channel": "testing",
-  "applicationVersion": "0.18.5-rc1",
-  "sourceSha256": "7e6e54482473726f2468a310b3130e5707eb06febc6e7cfedc69265950382d40",
-  "sourceCommit": "d7ddb274f9a32034398db2fa9297bb866d01170f",
-  "packageSha256": "c43109dabe3532bd88662e00f0b462c35deed446d645832c3966467dbf3c9e3d",
-  "packageVersion": "0.18.5~rc1",
-  "sourceBundleSha256": "26066de3d3c265e8b721090bebc704047c110630c4fd027e589c0cb00f77cd19",
-  "inboxCommit": "f56a3f2b565f20cb71563bc802878e8629f41dad"
+  "applicationVersion": "0.19.0-rc1",
+  "sourceSha256": "62c4afd355bbb07d147a25a8df47066e98aad30bddabe46be0a130eb40a553f6",
+  "sourceCommit": "d6cdd8df5c6e97c3e2e0bd3130f14740c606815a",
+  "packageSha256": "0bfa365c77a88b5bd8fd7dd0951974d6176ebd32d4ac42031238a5a38901909a",
+  "packageVersion": "0.19.0~rc1",
+  "sourceBundleSha256": "682de6ce391920fbd45005a7b57563d9e0084ad582693f11c01371ad051d5189",
+  "inboxCommit": "21fbb9e6cd256124f53589b598801638e6cab0ac"
 }
