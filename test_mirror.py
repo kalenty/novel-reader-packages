@@ -8,6 +8,16 @@ import mirror
 from desktop import scoop_manifest
 
 class MirrorTests(unittest.TestCase):
+    def test_publish_scopes(self):
+        with patch.dict(mirror.os.environ,{'CNB_TOKEN':'test'}), patch('urllib.request.build_opener') as opener:
+            response=opener.return_value.open.return_value.__enter__.return_value
+            for scope in ('repo-code:rw','repo-release:rw'):
+                response.read.return_value=json.dumps({'scopes':[scope]})
+                with self.assertRaisesRegex(RuntimeError,'Missing CNB permissions'):
+                    mirror.check_publish_scopes()
+            response.read.return_value=json.dumps({'scopes':['repo-code:rw','repo-release:rw']})
+            mirror.check_publish_scopes()
+
     def test_destinations(self):
         for bad in ('example','../site','https://github.com/abc/xyz','a/b?token=x','test/.git','a/b/../c','a/b.git/..'):
             with self.assertRaises(ValueError):
