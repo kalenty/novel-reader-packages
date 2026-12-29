@@ -81,7 +81,7 @@ Windows 在 PowerShell 中运行 `Get-FileHash .\youce-windows-amd64.zip -Algori
 适用于标准 Termux 的 Android ARM64。在 Termux 执行这一条命令即可：
 
 ```sh
-(command -v curl >/dev/null || pkg install -y curl) && curl -fsSL https://raw.githubusercontent.com/kalenty/novel-reader-packages/97a6092d2eb33e0c6317c272a3b702552bbe3ad7/install.sh | bash
+(command -v curl >/dev/null || pkg install -y curl) && curl -fsSL https://raw.githubusercontent.com/kalenty/novel-reader-packages/7637887d4962ca7503be6990e69e3e3e8d8e554b/install.sh | bash
 ```
 
 脚本自动验证软件源公钥、配置独立软件源、安装并启动阅读器。完成后可[打开阅读器](http://127.0.0.1:8080/)。以后也可重新执行同一命令检查更新。
