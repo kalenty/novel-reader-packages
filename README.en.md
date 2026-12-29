@@ -10,15 +10,15 @@ Read TXT and EPUB books in your browser with a library stored on your device. Se
 
 <!-- downloads:start -->
 
-**[0.19.0-rc4 · Preview](https://github.com/kalenty/novel-reader-packages/releases/tag/testing-0.19.0-rc4-f9f3297f82e8)**
+**[0.19.0-rc5 · Preview](https://github.com/kalenty/novel-reader-packages/releases/tag/testing-0.19.0-rc5-0f3eea29cc24)**
 
 | Platform | Download | Start |
 | --- | --- | --- |
-| Windows x64 | [youce-windows-amd64.zip](https://github.com/kalenty/novel-reader-packages/releases/download/testing-0.19.0-rc4-f9f3297f82e8/youce-windows-amd64.zip) | `Youce.cmd` |
-| Linux x64 | [youce-linux-amd64.tar.gz](https://github.com/kalenty/novel-reader-packages/releases/download/testing-0.19.0-rc4-f9f3297f82e8/youce-linux-amd64.tar.gz) | `./youce` |
-| Linux ARM64 | [youce-linux-arm64.tar.gz](https://github.com/kalenty/novel-reader-packages/releases/download/testing-0.19.0-rc4-f9f3297f82e8/youce-linux-arm64.tar.gz) | `./youce` |
+| Windows x64 | [youce-windows-amd64.zip](https://github.com/kalenty/novel-reader-packages/releases/download/testing-0.19.0-rc5-0f3eea29cc24/youce-windows-amd64.zip) | `Youce.cmd` |
+| Linux x64 | [youce-linux-amd64.tar.gz](https://github.com/kalenty/novel-reader-packages/releases/download/testing-0.19.0-rc5-0f3eea29cc24/youce-linux-amd64.tar.gz) | `./youce` |
+| Linux ARM64 | [youce-linux-arm64.tar.gz](https://github.com/kalenty/novel-reader-packages/releases/download/testing-0.19.0-rc5-0f3eea29cc24/youce-linux-arm64.tar.gz) | `./youce` |
 
-[SHA256SUMS](https://github.com/kalenty/novel-reader-packages/releases/download/testing-0.19.0-rc4-f9f3297f82e8/SHA256SUMS) · [SHA256SUMS.asc](https://github.com/kalenty/novel-reader-packages/releases/download/testing-0.19.0-rc4-f9f3297f82e8/SHA256SUMS.asc)
+[SHA256SUMS](https://github.com/kalenty/novel-reader-packages/releases/download/testing-0.19.0-rc5-0f3eea29cc24/SHA256SUMS) · [SHA256SUMS.asc](https://github.com/kalenty/novel-reader-packages/releases/download/testing-0.19.0-rc5-0f3eea29cc24/SHA256SUMS.asc)
 
 <!-- downloads:end -->
 
