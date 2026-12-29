@@ -1,6 +1,6 @@
 # <img src="assets/youce.webp" width="36" alt=""> 游册 · Youce
 
-[English](README.en.md) · [所有版本](https://github.com/kalenty/novel-reader-packages/releases) · [Termux 安装与更新](#termux-一键安装与更新)
+[English](README.en.md) · [所有版本](https://github.com/kalenty/novel-reader-packages/releases) · [Termux 安装与更新](#termux-一键安装与更新) · [国内下载（CNB）](https://cnb.cool/7abb8ef3/youce-packages)
 
 把 TXT 和 EPUB 放进自己的书架，在浏览器里阅读。可以选中漏识别的标题补建章节，在全书和本章之间切换进度，也可以隐藏 EPUB 插图。书库保存在运行游册的设备上。
 
@@ -81,7 +81,7 @@ Windows 在 PowerShell 中运行 `Get-FileHash .\youce-windows-amd64.zip -Algori
 适用于标准 Termux 的 Android ARM64。在 Termux 执行这一条命令即可：
 
 ```sh
-(command -v curl >/dev/null || pkg install -y curl) && curl -fsSL https://raw.githubusercontent.com/kalenty/novel-reader-packages/7637887d4962ca7503be6990e69e3e3e8d8e554b/install.sh | bash
+(command -v curl >/dev/null || pkg install -y curl) && curl -fsSL https://raw.githubusercontent.com/kalenty/novel-reader-packages/bdaebda381cc96b083d5e9453f5dba9ba9e5df1f/install.sh | bash
 ```
 
 脚本自动验证软件源公钥、配置独立软件源、安装并启动阅读器。完成后可[打开阅读器](http://127.0.0.1:8080/)。以后也可重新执行同一命令检查更新。

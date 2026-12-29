@@ -1,6 +1,6 @@
 # <img src="assets/youce.webp" width="36" alt=""> 游册 · Youce
 
-[简体中文](README.md) · [All releases](https://github.com/kalenty/novel-reader-packages/releases)
+[简体中文](README.md) · [All releases](https://github.com/kalenty/novel-reader-packages/releases) · [CNB mirror](https://cnb.cool/7abb8ef3/youce-packages)
 
 Read TXT and EPUB books in your browser with a library stored on your device. Select a missed heading to create a chapter, jump within a chapter or the whole book, and choose whether to show EPUB illustrations.
 
@@ -70,7 +70,7 @@ On 0.19.0-rc5 or newer, a local administrator can select Settings → Version an
 Run this command to install or update from the signed repository.
 
 ```sh
-(command -v curl >/dev/null || pkg install -y curl) && curl -fsSL https://raw.githubusercontent.com/kalenty/novel-reader-packages/7637887d4962ca7503be6990e69e3e3e8d8e554b/install.sh | bash
+(command -v curl >/dev/null || pkg install -y curl) && curl -fsSL https://raw.githubusercontent.com/kalenty/novel-reader-packages/bdaebda381cc96b083d5e9453f5dba9ba9e5df1f/install.sh | bash
 ```
 
 The installer verifies the repository key, uses testing by default, preserves an existing channel and starts the server. It keeps the two most recent installer backups in `~/.local/share/novel-reader-installer/`. Full device upgrade and rollback acceptance is pending.

@@ -50,37 +50,65 @@ nr_main() (
   exec 9>"$state/install.lock"
   flock -n 9 || { echo '另一个安装器正在运行。' >&2; return 1; }
   printf '验证软件源签名公钥…\n'
-  curl -fsSL --proto '=https' --proto-redir '=https' https://kalenty.github.io/novel-reader-packages/novel-reader.asc -o "$tmp/key" >>"$log" 2>&1
-  nr_key "$tmp/key" >>"$log" 2>&1
+  local -a sites=(https://kalenty.github.io/novel-reader-packages https://cnb.cool/7abb8ef3/youce-packages/-/git/raw/main/apt)
+  local url host candidate='' installed='' selected='' v key_ready=0
+  for url in "${sites[@]}"; do
+    if curl -fsSL --connect-timeout 5 --max-time 12 --proto '=https' --proto-redir '=https' "$url/novel-reader.asc" -o "$tmp/key" >>"$log" 2>&1 && nr_key "$tmp/key" >>"$log" 2>&1; then
+      key_ready=1
+      break
+    fi
+  done
+  ((key_ready)) || { echo '没有通过验证的签名公钥。' >&2; return 1; }
   mkdir -p "$PREFIX/etc/apt/"{keyrings,sources.list.d,preferences.d}
   install -m 644 "$tmp/key" "$PREFIX/etc/apt/keyrings/novel-reader.asc.new"
   mv "$PREFIX/etc/apt/keyrings/novel-reader.asc.new" "$PREFIX/etc/apt/keyrings/novel-reader.asc"
   list="$PREFIX/etc/apt/sources.list.d/novel-reader.list"
-  printf 'deb [arch=aarch64 signed-by=%s/etc/apt/keyrings/novel-reader.asc] https://kalenty.github.io/novel-reader-packages %s main\n' "$PREFIX" "$channel" > "$tmp/list"
-  cat > "$tmp/pin" <<'PINS'
+  installed=$(dpkg-query -W -f='${Version}' novel-reader 2>/dev/null || true)
+  printf '检查可用版本…\n'
+  local -a ready=()
+  local site_index=0 choice='' opts
+  for url in "${sites[@]}"; do
+    site_index=$((site_index+1))
+    choice="$tmp/site-$site_index.list"
+    printf 'deb [arch=aarch64 signed-by=%s/etc/apt/keyrings/novel-reader.asc] %s %s main\n' "$PREFIX" "$url" "$channel" > "$choice"
+    opts=(-o "Dir::Etc::sourcelist=$choice" -o Dir::Etc::sourceparts=- -o APT::Get::List-Cleanup=0 -o APT::Update::Error-Mode=any -o Acquire::Retries=0 -o Acquire::https::Timeout=8)
+    apt-get "${opts[@]}" update >>"$log" 2>&1 </dev/null || continue
+    v=$(apt-cache "${opts[@]}" policy novel-reader | awk '/Candidate:/ && !found {print $2; found=1}') || continue
+    [[ $v =~ ^[0-9]+\.[0-9]+\.[0-9]+(~(rc|alpha|beta)[0-9]+)?$ ]] || continue
+    if [[ -z $candidate ]] || dpkg --compare-versions "$v" gt "$candidate"; then
+      candidate=$v
+      ready=()
+    fi
+    if [[ $candidate == "$v" ]]; then ready+=("$choice"); fi
+  done
+  ((${#ready[@]})) || { echo '暂时无法获取可安装版本。' >&2; return 1; }
+  for choice in "${ready[@]}"; do
+    opts[1]="Dir::Etc::sourcelist=$choice"
+    if ((configure)) || { [[ -n $installed ]] && dpkg --compare-versions "$installed" ge "$candidate"; } ||
+       apt-get "${opts[@]}" --download-only -y install "novel-reader=$candidate" >>"$log" 2>&1 </dev/null; then
+      selected=$choice
+      break
+    fi
+  done
+  [[ -n $selected ]] || { echo '未能下载已验证的软件包。' >&2; return 1; }
+  host=$(awk '{print $4}' "$selected")
+  host=${host#https://}
+  host=${host%%/*}
+  cat > "$tmp/pin" <<PINS
 Package: novel-reader
-Pin: origin "kalenty.github.io"
+Pin: origin "$host"
 Pin-Priority: 500
 
 Package: *
-Pin: origin "kalenty.github.io"
+Pin: origin "$host"
 Pin-Priority: -1
 PINS
-  install -m 644 "$tmp/list" "$list"
+  install -m 644 "$selected" "$list"
   install -m 644 "$tmp/pin" "$PREFIX/etc/apt/preferences.d/novel-reader"
-  opts=(-o "Dir::Etc::sourcelist=$list" -o Dir::Etc::sourceparts=- -o APT::Get::List-Cleanup=0 -o APT::Update::Error-Mode=any)
-  printf '检查可用版本…\n'
-  apt-get "${opts[@]}" update >>"$log" 2>&1 </dev/null
   ((configure)) && { echo '软件源已配置。'; return 0; }
-  candidate= installed=
-  candidate=$(apt-cache "${opts[@]}" policy novel-reader | awk '/Candidate:/ && !found {print $2; found=1}')
-  [[ -n $candidate && $candidate != '(none)' ]] || { echo '该通道没有可安装版本。' >&2; return 1; }
-  installed=$(dpkg-query -W -f='${Version}' novel-reader 2>/dev/null || true)
   if [[ -n $installed ]] && dpkg --compare-versions "$installed" ge "$candidate"; then
     printf '已安装最新或更高版本：%s\n' "$installed"
   else
-    printf '下载版本 %s…\n' "$candidate"
-    apt-get "${opts[@]}" --download-only -y install "novel-reader=$candidate" >>"$log" 2>&1 </dev/null
     if command -v novel-reader >/dev/null; then
       if novel-reader status >>"$log" 2>&1; then running=1; fi
       if ((!running)) && curl -fsS --max-time 2 "http://127.0.0.1:${NOVEL_READER_PORT:-8080}/api/auth" >/dev/null 2>&1; then
