@@ -50,7 +50,7 @@ nr_main() (
   exec 9>"$state/install.lock"
   flock -n 9 || { echo '另一个安装器正在运行。' >&2; return 1; }
   printf '验证软件源签名公钥…\n'
-  local -a sites=(https://kalenty.github.io/novel-reader-packages)
+  local -a sites=(https://kalenty.github.io/novel-reader-packages https://cnb.cool/7abb8ef3/youce-packages/-/git/raw/main/apt)
   local url host candidate='' installed='' selected='' v key_ready=0
   for url in "${sites[@]}"; do
     if curl -fsSL --connect-timeout 5 --max-time 12 --proto '=https' --proto-redir '=https' "$url/novel-reader.asc" -o "$tmp/key" >>"$log" 2>&1 && nr_key "$tmp/key" >>"$log" 2>&1; then

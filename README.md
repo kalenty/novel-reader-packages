@@ -1,6 +1,6 @@
 # <img src="assets/youce.webp" width="36" alt=""> 游册 · Youce
 
-[English](README.en.md) · [所有版本](https://github.com/kalenty/novel-reader-packages/releases) · [Termux 安装与更新](#termux-一键安装与更新)
+[English](README.en.md) · [所有版本](https://github.com/kalenty/novel-reader-packages/releases) · [Termux 安装与更新](#termux-一键安装与更新) · [国内下载（CNB）](https://cnb.cool/7abb8ef3/youce-packages)
 
 把 TXT 和 EPUB 放进自己的书架，在浏览器里阅读。可以选中漏识别的标题补建章节，在全书和本章之间切换进度，也可以隐藏 EPUB 插图。书库保存在运行游册的设备上。
 

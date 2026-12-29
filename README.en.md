@@ -1,6 +1,6 @@
 # <img src="assets/youce.webp" width="36" alt=""> 游册 · Youce
 
-[简体中文](README.md) · [All releases](https://github.com/kalenty/novel-reader-packages/releases)
+[简体中文](README.md) · [All releases](https://github.com/kalenty/novel-reader-packages/releases) · [CNB mirror](https://cnb.cool/7abb8ef3/youce-packages)
 
 Read TXT and EPUB books in your browser with a library stored on your device. Select a missed heading to create a chapter, jump within a chapter or the whole book, and choose whether to show EPUB illustrations.
 

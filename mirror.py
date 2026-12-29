@@ -50,7 +50,7 @@ def prepare(src, dest, slug):
     shutil.copyfile(src/'release.json',dest/'release.json')
     installer=Path('install.sh').read_text()
     github='https://kalenty.github.io/novel-reader-packages'
-    marker='sites=('+github+')'
+    marker='sites=('+github+' https://cnb.cool/7abb8ef3/youce-packages/-/git/raw/main/apt)'
     if marker not in installer:
         raise ValueError('Installer template missing')
     installer=installer.replace(marker,'sites=('+repo+'/-/git/raw/main/apt '+github+')')
