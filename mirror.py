@@ -92,6 +92,17 @@ def api(slug, path, payload=None, optional=False):
         raise RuntimeError(f'CNB API returned HTTP {e.code}') from None
 
 
+def check_publish_scopes():
+    # A read-only token could otherwise pass a complete retry of an existing release.
+    req=urllib.request.Request('https://api.cnb.cool/user/token/introspect',
+        headers={'Authorization':'Bearer '+os.environ['CNB_TOKEN'],'Accept':'application/json'})
+    with urllib.request.build_opener(Direct).open(req,timeout=30) as res:
+        scopes=json.load(res).get('scopes') or []
+    missing={'repo-code:rw','repo-release:rw'}.difference(scopes)
+    if missing:
+        raise RuntimeError('Missing CNB permissions: '+', '.join(sorted(missing)))
+
+
 def public_matches(url,path):
     with urllib.request.urlopen(url,timeout=90) as response:
         if response.geturl().split(':')[0]!='https' or response.read(path.stat().st_size+1)!=path.read_bytes():
@@ -174,5 +185,6 @@ if __name__=='__main__':
         dest=Path(tmp)/'mirror'
         manifest=prepare(args.release,dest,args.repository)
         if args.publish:
+            check_publish_scopes()
             publish(args.release,dest,args.repository,manifest)
         print(('Published ' if args.publish else 'Validated ')+manifest['tag'])
