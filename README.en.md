@@ -70,7 +70,7 @@ On 0.19.0-rc5 or newer, a local administrator can select Settings → Version an
 Run this command to install or update from the signed repository.
 
 ```sh
-pkg install -y curl && curl -fsSL https://raw.githubusercontent.com/kalenty/novel-reader-packages/a54357510781645da9e71a05ef53332d40075c14/install.sh | bash
+(command -v curl >/dev/null || pkg install -y curl) && curl -fsSL https://raw.githubusercontent.com/kalenty/novel-reader-packages/97a6092d2eb33e0c6317c272a3b702552bbe3ad7/install.sh | bash
 ```
 
 The installer verifies the repository key, uses testing by default, preserves an existing channel and starts the server. It keeps the two most recent installer backups in `~/.local/share/novel-reader-installer/`. Full device upgrade and rollback acceptance is pending.
