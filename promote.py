@@ -1,6 +1,7 @@
 """Trusted-main promotion: data-only inbox, signed verification, immutable release, Pages."""
 import argparse,gzip,hashlib,io,json,os,re,shutil,subprocess,tarfile
 from pathlib import Path
+from desktop import ASSETS, downloads, prepare_desktop, verify_sums
 from deploy import unpack,verify,validate_manifest
 PUBLIC='kalenty/novel-reader-packages'
 
@@ -52,26 +53,37 @@ def prepare():
         if str(p.relative_to(site)) not in needed:p.unlink()
     verify(site,allow_expired=True)
     out=root/'prepared';out.mkdir();deterministic_bundle(site,out/'apt-site.tar.gz')
-    published=dict(manifest,sourceBundleSha256=manifest['sha256'],inboxCommit=source);published['sha256']=hashlib.sha256((out/'apt-site.tar.gz').read_bytes()).hexdigest();(out/'release.json').write_text(json.dumps(published,indent=2)+'\n')
+    desktop = prepare_desktop(source,out,manifest,fresh/'novel-reader.gpg')
+    published=dict(manifest,desktop=desktop,sourceBundleSha256=manifest['sha256'],inboxCommit=source);published['sha256']=hashlib.sha256((out/'apt-site.tar.gz').read_bytes()).hexdigest();(out/'release.json').write_text(json.dumps(published,indent=2)+'\n')
     print(json.dumps({'verified':True,'tag':manifest['tag'],'channel':channel,'version':new[channel]['version']}))
 
 def publish():
     out=Path('.local/promotion/prepared');manifest=json.loads((out/'release.json').read_text());validate_manifest(manifest);bundle=out/'apt-site.tar.gz'
     if hashlib.sha256(bundle.read_bytes()).hexdigest()!=manifest['sha256']:raise ValueError('Prepared bundle mismatch')
+    if verify_sums(out,manifest['tag'],manifest['sourceBundleSha256'])!=manifest['desktop']:
+        raise ValueError('Prepared desktop metadata mismatch')
+    docs={Path(name):downloads(Path(name).read_text(),manifest,name=='README.en.md')
+          for name in ('README.md','README.en.md')}
     probe=subprocess.run(['gh','release','view',manifest['tag'],'--repo',PUBLIC,'--json','tagName'],capture_output=True,text=True)
     if probe.returncode==0:
-        existing=Path('.local/existing');existing.mkdir();run('gh','release','download',manifest['tag'],'--repo',PUBLIC,'--pattern','apt-site.tar.gz','--dir',str(existing))
+        existing=Path('.local/existing');existing.mkdir();run('gh','release','download',manifest['tag'],'--repo',PUBLIC,'--dir',str(existing))
         if hashlib.sha256((existing/'apt-site.tar.gz').read_bytes()).hexdigest()!=manifest['sha256']:raise ValueError('Existing immutable release differs')
+        for name in ASSETS:
+            if (existing/name).read_bytes()!=(out/name).read_bytes():
+                raise ValueError('Existing release differs: '+name)
     else:
         if 'not found' not in probe.stderr.lower() and '404' not in probe.stderr:raise ValueError('Cannot check existing release safely')
-        args=['gh','release','create',manifest['tag'],str(bundle),str(out/'release.json'),'--repo',PUBLIC,'--target','main','--title','Novel Reader '+manifest['applicationVersion']+' ('+manifest['channel']+')','--notes','Automatically built, audited and signed. See README for scoped APT setup. Device acceptance remains required for testing candidates.']
+        args=['gh','release','create',manifest['tag'],str(bundle),str(out/'release.json'),*[str(out/name) for name in ASSETS],'--repo',PUBLIC,'--target','main','--title','游册 · Youce '+manifest['applicationVersion']+' ('+manifest['channel']+')','--notes',('Windows x64 解压后运行 Youce.cmd，Linux 解压后运行 ./youce。打开 http://127.0.0.1:8080/。更新前请先停服并备份书库。Termux 请使用 README 中的签名软件源。\n\n'
+            'Extract the archive, run Youce.cmd on Windows or ./youce on Linux and open http://127.0.0.1:8080/. See the README for Termux, data paths and verification. Desktop checksums are signed with OpenPGP.')]
         args+=['--prerelease','--latest=false'] if manifest['channel']=='testing' else ['--latest']
         run(*args)
     destination=Path('release.json');text=(out/'release.json').read_text()
-    if destination.read_text()!=text:
+    if destination.read_text()!=text or any(p.read_text()!=body for p,body in docs.items()):
+        for p,body in docs.items():
+            p.write_text(body)
         destination.write_text(text)
         for key,value in [('user.name','Novel Reader Contributors'),('user.email','contributors@users.noreply.github.com')]:run('git','config',key,value)
-        run('git','add','release.json');run('git','-c','commit.gpgsign=false','commit','-m','Publish '+manifest['tag'])
+        run('git','add','release.json','README.md','README.en.md');run('git','-c','commit.gpgsign=false','commit','-m','Publish '+manifest['tag'])
         run('git','-c','credential.helper=','-c','credential.helper=!gh auth git-credential','push','origin','HEAD:main',stderr=subprocess.STDOUT)
     print(json.dumps({'published':manifest['tag'],'channel':manifest['channel']}))
 

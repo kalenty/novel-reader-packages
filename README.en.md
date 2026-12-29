@@ -1,0 +1,62 @@
+# <img src="assets/youce.webp" width="36" alt=""> 游册 · Youce
+
+[简体中文](README.md) · [All releases](https://github.com/kalenty/novel-reader-packages/releases)
+
+Read TXT and EPUB books in your browser with a library stored on your device. Select a missed heading to create a chapter, jump within a chapter or the whole book, and choose whether to show EPUB illustrations.
+
+<p align="center"><img src="assets/library.png" width="24%" alt="书架 · Library"> <img src="assets/reading.png" width="24%" alt="正文 · Reading"> <img src="assets/progress.png" width="24%" alt="进度 · Progress"> <img src="assets/layout.png" width="24%" alt="排版 · Layout"></p>
+
+## Desktop downloads
+
+<!-- downloads:start -->
+
+The first desktop preview is being verified. Links will appear here after publication on [Releases](https://github.com/kalenty/novel-reader-packages/releases).
+
+<!-- downloads:end -->
+
+**Windows x64** — Extract the entire ZIP and double-click `Youce.cmd`. Keep the console open. Your library lives in `%LOCALAPPDATA%\Youce\data`. This preview has no Windows Authenticode signature.
+
+**Linux x64 and ARM64** — In an empty folder, run the following commands. Replace `amd64` with `arm64` on ARM64. Builds are tested on Ubuntu 24.04 and require a compatible glibc.
+
+```sh
+tar -xzf youce-linux-amd64.tar.gz
+./youce
+```
+
+Linux stores your library in `$XDG_DATA_HOME/youce` or `~/.local/share/youce` by default.
+
+Open [your local library](http://127.0.0.1:8080/?lang=en) and create an administrator account on first use. English interface coverage is partial.
+
+### Updates and rollback
+
+Press **Ctrl+C**, back up the entire data directory and keep the old version. Extract the new version into a separate folder and use the same launcher to reopen your library. Running the executable directly may select a different data directory. To roll back, stop the server and restore the backup matching the previous version.
+
+### Verify downloads
+
+Download both checksum files from the same release and the [public key](https://kalenty.github.io/novel-reader-packages/novel-reader.gpg). Check the primary fingerprint against `4A5257DA36C1DD201DD5725A7D02DF8EE817027D` before importing.
+
+```sh
+gpg --show-keys --fingerprint novel-reader.gpg
+gpg --import novel-reader.gpg
+gpg --verify SHA256SUMS.asc SHA256SUMS
+```
+
+In PowerShell compare `Get-FileHash .\youce-windows-amd64.zip -Algorithm SHA256` with the matching entry. On Linux run `sha256sum --ignore-missing -c SHA256SUMS`. Stop if verification fails.
+
+## Termux on Android ARM64
+
+Run this command to install or update from the signed repository.
+
+```sh
+pkg install -y curl && curl -fsSL https://raw.githubusercontent.com/kalenty/novel-reader-packages/a54357510781645da9e71a05ef53332d40075c14/install.sh | bash
+```
+
+The installer verifies the repository key, uses testing by default, preserves an existing channel and starts the server. It keeps the two most recent installer backups in `~/.local/share/novel-reader-installer/`. Full device upgrade and rollback acceptance is pending.
+
+## Publication and limits
+
+A successful CI run for the exact source commit triggers candidate construction and audit, then isolated signing. The signed bundle is sent through a data-only `apt-incoming` branch using a repository-scoped SSH deploy key. That generated queue branch is replaced with a lease check; application/main history is not rewritten. Reviewed bundles are retained as Release assets. Pages verifies the pinned fingerprint, bundle hash, repository signature, index hashes and package checksum before deployment. The trusted-main promotion workflow has no signing secret or cross-repository write token. It verifies the incoming signature before any write permission is used, rejects downgrades and same-version replacement, preserves the other channel, and supports idempotent recovery.
+
+Release metadata expires after 90 days. Expired or invalid metadata must fail closed; contact the maintainer to renew it. Expired metadata retained from another channel remains rejected by clients; it cannot authorize new package content. Old release assets remain available for diagnosis and deliberate rollback. Third-party licenses are included inside each package. Go/JavaScript security scanners do not prove absence of C/C++ or unknown vulnerabilities.
+
+No application source archive, account credentials, cookies, private books or build logs are published here. Frontend JavaScript and binary dependency metadata remain inspectable as with any distributed Web application.

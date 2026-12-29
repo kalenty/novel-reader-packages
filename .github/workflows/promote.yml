@@ -25,7 +25,7 @@ jobs:
         with:
           ref: main
           persist-credentials: false
-      - run: python3 -m unittest -q test_deploy.py
+      - run: python3 -m unittest -q test_deploy.py test_desktop.py
       - name: Verify inbox as data, preserve other channel, reject downgrade
         env:
           GH_TOKEN: ${{ github.token }}

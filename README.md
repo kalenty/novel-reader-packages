@@ -1,6 +1,56 @@
-# Novel Reader — Termux packages
+# <img src="assets/youce.webp" width="36" alt=""> 游册 · Youce
 
-This repository distributes signed Android ARM64 packages. Application source code remains private. The initial **testing** channel is available; device installation and legacy upgrade acceptance remain pending. Prerelease application versions enter testing automatically. Stable is created only when the maintainer submits a non-prerelease version after acceptance; no current stable release is implied.
+[English](README.en.md) · [所有版本](https://github.com/kalenty/novel-reader-packages/releases) · [Termux 安装与更新](#termux-一键安装与更新)
+
+把 TXT 和 EPUB 放进自己的书架，在浏览器里阅读。可以选中漏识别的标题补建章节，在全书和本章之间切换进度，也可以隐藏 EPUB 插图。书库保存在运行游册的设备上。
+
+<p align="center"><img src="assets/library.png" width="24%" alt="书架 · Library"> <img src="assets/reading.png" width="24%" alt="正文 · Reading"> <img src="assets/progress.png" width="24%" alt="进度 · Progress"> <img src="assets/layout.png" width="24%" alt="排版 · Layout"></p>
+
+## 桌面下载
+
+<!-- downloads:start -->
+
+首批桌面预览包正在验证。通过后，这里会显示 [Releases](https://github.com/kalenty/novel-reader-packages/releases) 的下载链接。
+
+<!-- downloads:end -->
+
+### Windows x64
+
+1. 下载 ZIP，右键选择 **全部解压**。保留解压后的所有文件。
+2. 双击 **`Youce.cmd`**，保持命令窗口打开。
+3. 在浏览器打开 [本机书架](http://127.0.0.1:8080/)，首次使用时创建管理员账号。
+
+书库位于 `%LOCALAPPDATA%\Youce\data`。预览包没有 Windows Authenticode 签名，请在运行前核对下载来源和文件校验值。
+
+### Linux x64 / ARM64
+
+在空目录中执行以下命令。ARM64 设备将文件名中的 `amd64` 换成 `arm64`。
+
+```sh
+tar -xzf youce-linux-amd64.tar.gz
+./youce
+```
+
+打开 [本机书架](http://127.0.0.1:8080/)。书库默认位于 `~/.local/share/youce`，设置过 `XDG_DATA_HOME` 时位于 `$XDG_DATA_HOME/youce`。构建与启动测试使用 Ubuntu 24.04，其他发行版需确认 glibc 兼容性。
+
+### 更新与回退
+
+在命令窗口按 **Ctrl+C** 停止服务，备份完整书库目录并保留旧版。将新版解压到新目录，继续用上述启动脚本打开原书库。直接运行底层程序可能使用不同的数据目录。回退时先停服，再恢复与旧版配套的备份。
+
+<details>
+<summary>校验桌面下载</summary>
+
+从同一版本下载 `SHA256SUMS` 和 `SHA256SUMS.asc`。使用 [OpenPGP 公钥](https://kalenty.github.io/novel-reader-packages/novel-reader.gpg) 核对主指纹 `4A5257DA36C1DD201DD5725A7D02DF8EE817027D`，再验证清单签名。
+
+```sh
+gpg --show-keys --fingerprint novel-reader.gpg
+gpg --import novel-reader.gpg
+gpg --verify SHA256SUMS.asc SHA256SUMS
+```
+
+Windows 在 PowerShell 中运行 `Get-FileHash .\youce-windows-amd64.zip -Algorithm SHA256`，与清单中的同名文件逐位核对。Linux 在下载目录运行 `sha256sum --ignore-missing -c SHA256SUMS`。验证失败时请勿运行。
+
+</details>
 
 ## Termux 一键安装与更新
 
@@ -114,10 +164,6 @@ pkg update
 
 </details>
 
-## Publication and limits
+## 关于发布
 
-A successful CI run for the exact source commit triggers candidate construction and audit, then isolated signing. The signed bundle is sent through a data-only `apt-incoming` branch using a repository-scoped SSH deploy key. That generated queue branch is replaced with a lease check; application/main history is not rewritten. Reviewed bundles are retained as Release assets. Pages verifies the pinned fingerprint, bundle hash, repository signature, index hashes and package checksum before deployment. The trusted-main promotion workflow has no signing secret or cross-repository write token. It verifies the incoming signature before any write permission is used, rejects downgrades and same-version replacement, preserves the other channel, and supports idempotent recovery.
-
-Release metadata expires after 90 days. Expired or invalid metadata must fail closed; contact the maintainer to renew it. Expired metadata retained from another channel remains rejected by clients; it cannot authorize new package content. Old release assets remain available for diagnosis and deliberate rollback. Third-party licenses are included inside each package. Go/JavaScript security scanners do not prove absence of C/C++ or unknown vulnerabilities.
-
-No application source archive, account credentials, cookies, private books or build logs are published here. Frontend JavaScript and binary dependency metadata remain inspectable as with any distributed Web application.
+本仓库公开分发安装包和发布工具，应用源码保留在私有仓库。testing 为预览通道。每个版本附带第三方许可，软件源的签名元数据有效期为 90 天。更多细节见[发布说明](README.en.md#publication-and-limits)。
