@@ -53,6 +53,8 @@ tar -xzf youce-linux-amd64.tar.gz
 
 ### 更新与回退
 
+从 0.19.0-rc5 起，便携版的本机管理员可在 **设置 → 版本与更新日志 → 安装更新** 下载并验证新版。下次手动运行原启动脚本时生效。使用 Scoop 安装时，请用 Scoop 更新。
+
 在命令窗口按 **Ctrl+C** 停止服务，备份完整书库目录并保留旧版。将新版解压到新目录，继续用上述启动脚本打开原书库。直接运行底层程序可能使用不同的数据目录。回退时先停服，再恢复与旧版配套的备份。
 
 <details>
@@ -71,6 +73,10 @@ Windows 在 PowerShell 中运行 `Get-FileHash .\youce-windows-amd64.zip -Algori
 </details>
 
 ## Termux 一键安装与更新
+
+**已有 0.19.0-rc5 或更高版本**，用本机管理员账号进入 **设置 → 版本与更新日志 → 更新并重启**。请先完成导入或编辑，保持 Termux 在运行。游册会先下载并校验，再停止服务、备份书库、安装并重启。服务恢复后刷新页面。若更新中断，可运行 `novel-reader status` 并查看 `~/.local/share/novel-reader-installer/update.log`。
+
+**首次安装或从 rc4 及更早版本升级**，使用下面的命令。
 
 适用于标准 Termux 的 Android ARM64。在 Termux 执行这一条命令即可：
 

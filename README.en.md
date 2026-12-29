@@ -47,6 +47,8 @@ Open [your local library](http://127.0.0.1:8080/?lang=en) and create an administ
 
 ### Updates and rollback
 
+Starting with 0.19.0-rc5, local administrators using a portable launcher can install signed updates in Settings → Version and changelog. The new version takes effect the next time you start the launcher manually. Scoop installations stay managed by Scoop.
+
 Press **Ctrl+C**, back up the entire data directory and keep the old version. Extract the new version into a separate folder and use the same launcher to reopen your library. Running the executable directly may select a different data directory. To roll back, stop the server and restore the backup matching the previous version.
 
 ### Verify downloads
@@ -62,6 +64,8 @@ gpg --verify SHA256SUMS.asc SHA256SUMS
 In PowerShell compare `Get-FileHash .\youce-windows-amd64.zip -Algorithm SHA256` with the matching entry. On Linux run `sha256sum --ignore-missing -c SHA256SUMS`. Stop if verification fails.
 
 ## Termux on Android ARM64
+
+On 0.19.0-rc5 or newer, a local administrator can select Settings → Version and changelog → Update and restart. Finish edits and imports first. Keep Termux open while the updater checks the signed package, stops the server, backs up your library, installs and restarts. Refresh the page after reconnection. If interrupted, check `novel-reader status` and `~/.local/share/novel-reader-installer/update.log`. For initial installation or older versions use the command below.
 
 Run this command to install or update from the signed repository.
 
