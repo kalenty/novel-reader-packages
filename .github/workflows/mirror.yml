@@ -1,0 +1,39 @@
+name: Mirror verified packages to CNB
+on:
+  workflow_run:
+    workflows: [Promote signed APT inbox]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: cnb-distribution
+  cancel-in-progress: false
+jobs:
+  mirror:
+    if: github.ref == 'refs/heads/main' && vars.CNB_REPOSITORY != '' && (github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success')
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Download immutable release and recheck signatures
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CNB_REPOSITORY: ${{ vars.CNB_REPOSITORY }}
+        run: |
+          set -eu
+          tag=$(python3 -c 'import json; print(json.load(open("release.json"))["tag"])')
+          gh release download "$tag" --dir "$RUNNER_TEMP/release"
+          python3 mirror.py "$CNB_REPOSITORY" "$RUNNER_TEMP/release"
+      - name: Replicate public files and verify anonymous downloads
+        env:
+          CNB_TOKEN: ${{ secrets.CNB_TOKEN }}
+          CNB_REPOSITORY: ${{ vars.CNB_REPOSITORY }}
+          GIT_TERMINAL_PROMPT: '0'
+        run: |
+          test -n "$CNB_TOKEN"
+          python3 mirror.py "$CNB_REPOSITORY" "$RUNNER_TEMP/release" --publish

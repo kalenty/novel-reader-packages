@@ -31,6 +31,10 @@ def prepare_desktop(source, directory, manifest, trusted_keyring):
             raise ValueError('Unexpected asset size')
         with (directory/name).open('xb') as f:
             subprocess.run(['git','show',obj],check=True,stdout=f)
+    return check_signature(directory,manifest,trusted_keyring)
+
+
+def check_signature(directory, manifest, trusted_keyring):
     status = subprocess.check_output(['gpgv','--status-fd','1','--keyring',str(trusted_keyring.resolve()),
                                       str(directory/'SHA256SUMS.asc'),str(directory/'SHA256SUMS')],text=True)
     if not any(line.startswith('[GNUPG:] VALIDSIG '+SIGNER+' ') for line in status.splitlines()):
@@ -57,17 +61,17 @@ def downloads(text, manifest, english=False):
     return text.split(START)[0]+'\n'.join(lines)+text.split(END)[1]
 
 
-def scoop_manifest(manifest):
+def scoop_manifest(manifest, repo=REPO):
     """Use the exact Windows archive already verified for this publication."""
     import json
     name = PACKAGES[0]
     package = {
         'version': manifest['applicationVersion'],
         'description': 'Youce local TXT and EPUB reader',
-        'homepage': REPO,
+        'homepage': repo,
         'license': 'Proprietary',
         'architecture': {'64bit': {
-            'url': REPO+'/releases/download/'+manifest['tag']+'/'+name,
+            'url': repo+('/' if repo==REPO else '/-/')+'releases/download/'+manifest['tag']+'/'+name,
             'hash': manifest['desktop'][name],
         }},
         'bin': [['Youce.cmd', 'youce']],
