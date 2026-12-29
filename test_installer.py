@@ -5,6 +5,8 @@ import unittest
 
 SCRIPT = pathlib.Path(__file__).with_name('install.sh').resolve()
 
+CERT = SCRIPT.with_name('testdata')/'novel-reader.asc'
+
 class InstallerTest(unittest.TestCase):
     def bash(self, body):
         return subprocess.run(['bash', '-c', 'source "$1"; '+body, 'test', str(SCRIPT)], capture_output=True, text=True)
@@ -16,12 +18,14 @@ class InstallerTest(unittest.TestCase):
         self.assertNotEqual(self.bash('PREFIX=/invalid; nr_platform').returncode, 0)
 
     def test_wrong_key_and_extra_certificate_rejected(self):
-        for info in ['pub:::::::::\nfpr:::::::::WRONG:', 'pub:::::::::\nfpr:::::::::4A5257DA36C1DD201DD5725A7D02DF8EE817027D:\npub:::::::::']:
-            result = self.bash("gpg() { printf '%s\n' '"+info+"'; }; nr_key unused")
-            self.assertNotEqual(result.returncode, 0)
+        with tempfile.TemporaryDirectory() as root:
+            key = pathlib.Path(root)/'key'
+            for data in [b'wrong', CERT.read_bytes()*2, CERT.read_bytes()[:-2]]:
+                key.write_bytes(data)
+                self.assertNotEqual(self.bash(f'nr_key "{key}"').returncode, 0)
 
     def test_expected_key(self):
-        result = self.bash("gpg() { printf 'pub:::::::::\\nfpr:::::::::4A5257DA36C1DD201DD5725A7D02DF8EE817027D:\\n'; }; nr_key unused")
+        result = self.bash(f'nr_key "{CERT}"')
         self.assertEqual(result.returncode, 0, result.stderr)
 
     def test_backup_rotation_and_data_preserved(self):
@@ -48,7 +52,7 @@ PREFIX="ROOT/prefix"; HOME="ROOT/home"; TMPDIR="ROOT/tmp"
 mkdir -p "$PREFIX" "$HOME" "$TMPDIR"
 nr_platform() { :; }
 realpath() { printf '%s\n' "${@: -1}"; }
-pkg() { :; }; flock() { :; }
+pkg() { echo unexpected-package-change >&2; return 1; }; flock() { :; }; sha256sum() { :; }
 curl() { while (($#)); do if [[ $1 == -o ]]; then shift; touch "$1"; fi; shift; done; }
 nr_key() { :; }
 apt-get() { echo "apt:$*" >> "$HOME/events"; [[ MODE != network-failure ]]; }

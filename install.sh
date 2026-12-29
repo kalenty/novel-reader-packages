@@ -2,6 +2,7 @@
 # Termux bootstrap. Packages are verified by APT against the pinned signing key.
 set -euo pipefail
 nr_main() (
+  export LC_ALL=C
   channel=testing no_start=0 configure=0
   if [[ -f ${PREFIX:-}/etc/apt/sources.list.d/novel-reader.list ]]; then
     channel=$(awk '/^[[:space:]]*deb / {print $(NF-1); exit}' "$PREFIX/etc/apt/sources.list.d/novel-reader.list")
@@ -33,12 +34,19 @@ nr_main() (
     local result=$1
     rm -rf "$tmp"
     if ((result)); then
-      if ((stopped && !installing && running)); then novel-reader start >>"$log" 2>&1 || true; fi
+      if ((stopped && !installing && running)); then novel-reader start 9>&- >>"$log" 2>&1 || true; fi
       printf '安装未完成，原始日志：%s\n' "$log" >&2
     fi
   }
   printf '准备安装依赖…\n'
-  pkg install -y curl gnupg util-linux tar coreutils >>"$log" 2>&1 </dev/null
+  local -a missing=()
+  command -v curl >/dev/null || missing+=(curl)
+  command -v flock >/dev/null || missing+=(util-linux)
+  command -v tar >/dev/null || missing+=(tar)
+  command -v sha256sum >/dev/null || missing+=(coreutils)
+  if ((${#missing[@]})); then
+    pkg install -y "${missing[@]}" >>"$log" 2>&1 </dev/null
+  fi
   exec 9>"$state/install.lock"
   flock -n 9 || { echo '另一个安装器正在运行。' >&2; return 1; }
   printf '验证软件源签名公钥…\n'
@@ -94,7 +102,7 @@ PINS
   fi
   if ((!no_start)); then
     printf '启动阅读器…\n'
-    novel-reader start >>"$log" 2>&1 </dev/null
+    novel-reader start 9>&- >>"$log" 2>&1 </dev/null
   fi
   printf '完成。访问 http://127.0.0.1:%s\n日志：%s\n' "${NOVEL_READER_PORT:-8080}" "$log"
 )
@@ -104,9 +112,13 @@ nr_platform() {
   }
 }
 nr_key() {
-  local info
-  info=$(gpg --batch --show-keys --with-colons "$1" 2>/dev/null)
-  [[ $(printf '%s\n' "$info" | awk -F: '$1=="pub" {n++} END {print n+0}') == 1 && $(printf '%s\n' "$info" | awk -F: '$1=="fpr" {print $10; exit}') == 4A5257DA36C1DD201DD5725A7D02DF8EE817027D ]] || { echo '签名公钥不匹配。' >&2; return 1; }
+  # Pin the entire certificate exported by the release workflow. APT verifies
+  # the signed index using only this key, even without a working gpg CLI.
+  local checksum
+  checksum=$(sha256sum <"$1") || return 1
+  [[ ${checksum%% *} == e3ac4a4af5919f0ff1730d50c7fb22ed389890f536b0708da69e1f77d097efea ]] || {
+    echo '签名公钥不匹配。' >&2; return 1;
+  }
 }
 nr_backup() {
   local data=$1 state=$2 snapshot
