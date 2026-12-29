@@ -73,7 +73,7 @@ PINS
   apt-get "${opts[@]}" update >>"$log" 2>&1 </dev/null
   ((configure)) && { echo '软件源已配置。'; return 0; }
   candidate= installed=
-  candidate=$(apt-cache "${opts[@]}" policy novel-reader | awk '/Candidate:/ {print $2; exit}')
+  candidate=$(apt-cache "${opts[@]}" policy novel-reader | awk '/Candidate:/ && !found {print $2; found=1}')
   [[ -n $candidate && $candidate != '(none)' ]] || { echo '该通道没有可安装版本。' >&2; return 1; }
   installed=$(dpkg-query -W -f='${Version}' novel-reader 2>/dev/null || true)
   if [[ -n $installed ]] && dpkg --compare-versions "$installed" ge "$candidate"; then

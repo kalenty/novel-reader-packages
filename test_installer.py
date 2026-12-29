@@ -56,7 +56,7 @@ pkg() { echo unexpected-package-change >&2; return 1; }; flock() { :; }; sha256s
 curl() { while (($#)); do if [[ $1 == -o ]]; then shift; touch "$1"; fi; shift; done; }
 nr_key() { :; }
 apt-get() { echo "apt:$*" >> "$HOME/events"; [[ MODE != network-failure ]]; }
-apt-cache() { echo 'Candidate: 0.18.5~rc1'; }
+apt-cache() { echo 'Candidate: 0.18.5~rc1'; awk 'BEGIN {for (i=0;i<10000;i++) print "  version table entry"}'; }
 dpkg-query() { [[ MODE == current ]] && printf '0.18.5~rc1'; }
 novel-reader() { echo "reader:$*" >> "$HOME/events"; }
 nr_main
