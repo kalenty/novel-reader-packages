@@ -1,18 +1,18 @@
 {
-  "tag": "testing-0.19.0-rc5-0f3eea29cc24",
-  "sha256": "1e2b131bdc366b4a43a6c3d714ada5a9fa140e1e57f2df63510b22e32af1e023",
+  "tag": "testing-0.19.0-rc6-b03f4355a529",
+  "sha256": "7c32c95b6e238fe20fd64f95735b5718d3a8709bd1c76d68e835cb1e0db5f4e6",
   "primaryFingerprint": "4A5257DA36C1DD201DD5725A7D02DF8EE817027D",
   "channel": "testing",
-  "applicationVersion": "0.19.0-rc5",
-  "sourceSha256": "516926e49c940bdff96e6339627f33adbd600848f42d8c98944d65c174f7364d",
-  "sourceCommit": "0f3eea29cc240f3d1de23b300c538c492ed93cf8",
-  "packageSha256": "4a2a679462b1572c11c7bed9480f070aa378c562c0043af2c90cd4834ad64c51",
-  "packageVersion": "0.19.0~rc5",
+  "applicationVersion": "0.19.0-rc6",
+  "sourceSha256": "b3b2d5d33ef58d5408dcb4b1cfdf83b4ff62ba2a8f3a18baa4794f3f7045a223",
+  "sourceCommit": "b03f4355a529ee20b52165c8225ce8fdbd249784",
+  "packageSha256": "ddcfca90b0238d442ade6832f742a57b08f63ccc5aeb4b57764995774795fcfc",
+  "packageVersion": "0.19.0~rc6",
   "desktop": {
-    "youce-windows-amd64.zip": "6e156a1226a36326495c2cd26804ab20a975b11590fdcd1bc869fdbd2c1b5b49",
-    "youce-linux-amd64.tar.gz": "b8a03d63c06169547d30f34e924ad2bde49fce1df48142795deba1db76733f86",
-    "youce-linux-arm64.tar.gz": "a6dcd655cfcb6c3b429b00251f3621e306dffe6ca1cc4b07472acf50238c6045"
+    "youce-windows-amd64.zip": "bbdb75357fb240334446c7ba0a963b2e950d8a9f14c9c65880b9b0466212c349",
+    "youce-linux-amd64.tar.gz": "a8fa3d2457650b764877a88b84ff00ff0668b90c21d28c9506a561ebe125f1fe",
+    "youce-linux-arm64.tar.gz": "e2c58cb22150ccb3fa87a6a935d3dfdcf9e074b920b88f88befaa831a7c8e4cf"
   },
-  "sourceBundleSha256": "8ed845f6c26441779c5f293c42118d9e4c5d538efac35fb7b5090bb8eab13048",
-  "inboxCommit": "69fe903f408af9595420ecd4161e97e978b7f032"
+  "sourceBundleSha256": "7c82e6f43979feb2741768149735c7f6fcc5fa888d15a9f19e56a76326e5e035",
+  "inboxCommit": "a649d9ba72529c372fb93d4b6b2b827a12bd3e54"
 }
