@@ -1,7 +1,7 @@
 """Trusted-main promotion: data-only inbox, signed verification, immutable release, Pages."""
 import argparse,gzip,hashlib,io,json,os,re,shutil,subprocess,tarfile
 from pathlib import Path
-from desktop import ASSETS, downloads, prepare_desktop, verify_sums
+from desktop import ASSETS, downloads, prepare_desktop, verify_sums, scoop_manifest
 from deploy import unpack,verify,validate_manifest
 PUBLIC='kalenty/novel-reader-packages'
 
@@ -64,6 +64,7 @@ def publish():
         raise ValueError('Prepared desktop metadata mismatch')
     docs={Path(name):downloads(Path(name).read_text(),manifest,name=='README.en.md')
           for name in ('README.md','README.en.md')}
+    docs[Path("bucket/youce.json")]=scoop_manifest(manifest)
     probe=subprocess.run(['gh','release','view',manifest['tag'],'--repo',PUBLIC,'--json','tagName'],capture_output=True,text=True)
     if probe.returncode==0:
         existing=Path('.local/existing');existing.mkdir();run('gh','release','download',manifest['tag'],'--repo',PUBLIC,'--dir',str(existing))
@@ -83,7 +84,7 @@ def publish():
             p.write_text(body)
         destination.write_text(text)
         for key,value in [('user.name','Novel Reader Contributors'),('user.email','contributors@users.noreply.github.com')]:run('git','config',key,value)
-        run('git','add','release.json','README.md','README.en.md');run('git','-c','commit.gpgsign=false','commit','-m','Publish '+manifest['tag'])
+        run('git','add','release.json','README.md','README.en.md','bucket/youce.json');run('git','-c','commit.gpgsign=false','commit','-m','Publish '+manifest['tag'])
         run('git','-c','credential.helper=','-c','credential.helper=!gh auth git-credential','push','origin','HEAD:main',stderr=subprocess.STDOUT)
     print(json.dumps({'published':manifest['tag'],'channel':manifest['channel']}))
 

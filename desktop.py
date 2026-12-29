@@ -55,3 +55,22 @@ def downloads(text, manifest, english=False):
         lines.append(f'| {platform} | [{name}]({url}{name}) | `{launcher}` |')
     lines.extend(['',f'[SHA256SUMS]({url}SHA256SUMS) · [SHA256SUMS.asc]({url}SHA256SUMS.asc)','',END])
     return text.split(START)[0]+'\n'.join(lines)+text.split(END)[1]
+
+
+def scoop_manifest(manifest):
+    """Use the exact Windows archive already verified for this publication."""
+    import json
+    name = PACKAGES[0]
+    package = {
+        'version': manifest['applicationVersion'],
+        'description': 'Youce local TXT and EPUB reader',
+        'homepage': REPO,
+        'license': 'Proprietary',
+        'architecture': {'64bit': {
+            'url': REPO+'/releases/download/'+manifest['tag']+'/'+name,
+            'hash': manifest['desktop'][name],
+        }},
+        'bin': [['Youce.cmd', 'youce']],
+        'post_install': 'New-Item -ItemType File -Force -Path (Join-Path $dir ".youce-scoop") | Out-Null',
+    }
+    return json.dumps(package, indent=4)+'\n'

@@ -24,6 +24,16 @@ Read TXT and EPUB books in your browser with a library stored on your device. Se
 
 **Windows x64** — Extract the entire ZIP and double-click `Youce.cmd`. Keep the console open. Your library lives in `%LOCALAPPDATA%\Youce\data`. This preview has no Windows Authenticode signature.
 
+**Windows x64 · Scoop**
+
+```powershell
+scoop bucket add youce https://github.com/kalenty/novel-reader-packages
+scoop install youce/youce
+youce
+```
+
+Run `youce` to start. Stop the server and back up your library before running `scoop update youce`. Do not run the ZIP and Scoop copies at the same time. They share a library.
+
 **Linux x64 and ARM64** — In an empty folder, run the following commands. Replace `amd64` with `arm64` on ARM64. Builds are tested on Ubuntu 24.04 and require a compatible glibc.
 
 ```sh

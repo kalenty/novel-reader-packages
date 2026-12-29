@@ -30,6 +30,16 @@
 
 书库位于 `%LOCALAPPDATA%\Youce\data`。预览包没有 Windows Authenticode 签名，请在运行前核对下载来源和文件校验值。
 
+**Windows x64 · Scoop**
+
+```powershell
+scoop bucket add youce https://github.com/kalenty/novel-reader-packages
+scoop install youce/youce
+youce
+```
+
+安装后用 `youce` 启动。更新前先停止服务、备份书库，然后运行 `scoop update youce`。Scoop 与 ZIP 版使用同一个书库，请勿同时运行。
+
 ### Linux x64 / ARM64
 
 在空目录中执行以下命令。ARM64 设备将文件名中的 `amd64` 换成 `arm64`。

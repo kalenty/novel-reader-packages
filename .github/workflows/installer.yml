@@ -1,9 +1,9 @@
 name: Installer checks
 on:
   push:
-    paths: ['desktop.py', 'promote.py', 'test_desktop.py', 'README*.md', 'install.sh', 'test_installer.py', '.github/workflows/installer.yml']
+    paths: ['bucket/*.json', 'desktop.py', 'promote.py', 'test_desktop.py', 'README*.md', 'install.sh', 'test_installer.py', '.github/workflows/installer.yml']
   pull_request:
-    paths: ['desktop.py', 'promote.py', 'test_desktop.py', 'README*.md', 'install.sh', 'test_installer.py', '.github/workflows/installer.yml']
+    paths: ['bucket/*.json', 'desktop.py', 'promote.py', 'test_desktop.py', 'README*.md', 'install.sh', 'test_installer.py', '.github/workflows/installer.yml']
 permissions:
   contents: read
 jobs:

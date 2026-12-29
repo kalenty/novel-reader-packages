@@ -33,3 +33,14 @@ class DesktopTests(unittest.TestCase):
             for name in PACKAGES:
                 self.assertIn('/download/'+manifest['tag']+'/'+name,new)
             self.assertNotIn('source.tar.gz',new)
+
+    def test_scoop_tracks_verified_windows_release(self):
+        import json
+        from desktop import scoop_manifest
+        release = json.loads(Path('release.json').read_text())
+        data = json.loads(Path('bucket/youce.json').read_text())
+        self.assertEqual(data, json.loads(scoop_manifest(release)))
+        windows = data['architecture']['64bit']
+        self.assertEqual(windows['hash'],release['desktop'][PACKAGES[0]])
+        self.assertTrue(windows['url'].endswith('/'+release['tag']+'/'+PACKAGES[0]))
+        self.assertEqual(data['bin'],[['Youce.cmd','youce']])
