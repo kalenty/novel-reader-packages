@@ -22,6 +22,18 @@ def repo_url(slug):
     return 'https://cnb.cool/'+slug
 
 
+def library_api():
+    readme=Path('README.md').read_text()
+    start='<!-- library-api:start -->'
+    end='<!-- library-api:end -->'
+    if readme.count(start)!=1 or readme.count(end)!=1:
+        raise ValueError('Missing library API documentation')
+    section=readme.partition(start)[2].partition(end)[0].strip()
+    if not section.startswith('## 书库 API\n'):
+        raise ValueError('Invalid library API documentation')
+    return section
+
+
 def prepare(src, dest, slug):
     repo = repo_url(slug)
     m=json.loads((src/'release.json').read_text())
@@ -66,6 +78,7 @@ def prepare(src, dest, slug):
     text+=['','Windows 解压后运行 `Youce.cmd`，Linux 解压后运行 `./youce`。浏览器打开 http://127.0.0.1:8080/。',
            '','## Termux ARM64','','```sh',bootstrap,'```',
            '','## Scoop','','```powershell',f'scoop bucket add youce {repo}','scoop install youce/youce','```','']
+    text.extend([library_api(),''])
     (dest/'README.md').write_text('\n'.join(text))
     return m
 

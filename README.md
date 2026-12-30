@@ -1,6 +1,6 @@
 # <img src="assets/youce.webp" width="36" alt=""> 游册 · Youce
 
-[English](README.en.md) · [所有版本](https://github.com/kalenty/novel-reader-packages/releases) · [Termux 安装与更新](#termux-一键安装与更新) · [国内下载（CNB）](https://cnb.cool/7abb8ef3/youce-packages)
+[English](README.en.md) · [书库 API](#书库-api) · [所有版本](https://github.com/kalenty/novel-reader-packages/releases) · [Termux 安装与更新](#termux-一键安装与更新) · [国内下载（CNB）](https://cnb.cool/7abb8ef3/youce-packages)
 
 把 TXT 和 EPUB 放进自己的书架，在浏览器里阅读。可以选中漏识别的标题补建章节，在全书和本章之间切换进度，也可以隐藏 EPUB 插图。书库保存在运行游册的设备上。
 
@@ -187,6 +187,41 @@ pkg update
 - GitHub Pages 无法访问、证书或签名验证失败时，更新可能保留旧索引。保留错误输出排查网络或密钥，不要关闭 TLS/签名验证，也不要期望更换 Termux 默认镜像会同步这个独立源。
 
 </details>
+
+<!-- library-api:start -->
+## 书库 API
+
+在「设置 → 书库访问令牌」为每个 Agent 创建独立令牌，默认只读，限当前账号。令牌只显示一次，可在设置中撤销。用密钥管理工具注入 `YOUCE_TOKEN`，不要写进 URL、代码或日志。跨设备请使用 HTTPS。
+
+下面的 Bash 示例查询本机书库。请求头为 `Authorization: Bearer <token>`，无需 Cookie。
+
+```bash
+youce_api() {
+  printf 'Authorization: Bearer %s\n' "${YOUCE_TOKEN:?请配置令牌}" |
+    curl -fsS -H @- "http://127.0.0.1:8080/api/$1" "${@:2}"
+}
+youce_api 'books?page=1'
+youce_api books -G --data-urlencode 'tag=旅行'
+```
+
+| 操作 | 接口（相对 `/api/`） | 参数或返回值 |
+| --- | --- | --- |
+| 查找 | `GET books` | `q` 搜索，`field` 可选 `title`、`author`、`tag`。返回 `books`、`total`、`page`，从第 1 页起，每页 24 本 |
+| 详情 | `GET books/{id}` | 返回书名、作者、标签名数组 `tags`、版本 `version` 等 |
+| 正文 | `GET books/{id}/chapters`、`GET books/{id}/chapter/{chapterId}` | 先取目录，再按章节 ID 读取段落 |
+| 导入 | `POST books` | multipart 字段 `file`，一本 TXT 或 EPUB，最大 50 MiB。用返回的 `job` 查询 `GET jobs?id={job}`，结果数组中 `status=done` 时 `book` 为书籍 ID |
+| 修改 | `PATCH books/{id}` | JSON，例如 `{"title":"示例书名","author":"示例作者"}`。省略 `tags` 保留原标签 |
+| 改正文 | `POST books/{id}/edit` | JSON，例如 `{"op":"save-paragraph","version":1,"chapter":"章节ID","paragraph":"段落ID","text":"示例正文"}`，请使用刚读取的版本和 ID |
+| 删除 | `DELETE books/{id}` | 删除整本书，执行前核对 ID 和书名 |
+
+导入与修改需开启「允许导入与编辑」。删除整书需单独开启「允许删除书籍」。
+
+**单本书的标签** · 用 `tag` 精确筛选，可重复传入，默认全部匹配，`match=any` 匹配任一。修改时先读详情，在本地添加、改名或移除目标名称，再用 PATCH 提交**完整数组**，例如 `{"tags":["旅行","随笔"]}`。传 `{"tags":[]}` 清空该书标签。避免并发修改，写完重新读取核对。
+
+**账号标签库** · rc9 的 Bearer 令牌无法调用 `/api/tags`（403）。单书写入不会创建全局标签。请在「个人标签」中创建、改名或删除，再按名称关联书籍。
+
+错误响应包含 `error`。`401` 请检查令牌，`403` 检查权限和 HTTPS，`404` 核对账号与 ID，`409` 请重新读取并核对冲突。
+<!-- library-api:end -->
 
 ## 关于发布
 

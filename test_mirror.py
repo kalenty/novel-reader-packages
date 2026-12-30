@@ -8,6 +8,13 @@ import mirror
 from desktop import scoop_manifest
 
 class MirrorTests(unittest.TestCase):
+    def test_mirror_includes_only_library_api_section(self):
+        section=mirror.library_api()
+        self.assertIn('YOUCE_TOKEN',section)
+        self.assertIn('PATCH books/{id}',section)
+        self.assertNotIn('## 关于发布',section)
+        self.assertNotIn('install.sh',section)
+
     def test_publish_scopes(self):
         with patch.dict(mirror.os.environ,{'CNB_TOKEN':'test'}), patch('urllib.request.build_opener') as opener:
             response=opener.return_value.open.return_value.__enter__.return_value

@@ -1,6 +1,6 @@
 # <img src="assets/youce.webp" width="36" alt=""> 游册 · Youce
 
-[简体中文](README.md) · [All releases](https://github.com/kalenty/novel-reader-packages/releases) · [CNB mirror](https://cnb.cool/7abb8ef3/youce-packages)
+[简体中文](README.md) · [Library API](#library-api) · [All releases](https://github.com/kalenty/novel-reader-packages/releases) · [CNB mirror](https://cnb.cool/7abb8ef3/youce-packages)
 
 Read TXT and EPUB books in your browser with a library stored on your device. Select a missed heading to create a chapter, jump within a chapter or the whole book, and choose whether to show EPUB illustrations.
 
@@ -74,6 +74,41 @@ Run this command to install or update from the signed repository.
 ```
 
 The installer verifies the repository key, uses testing by default, preserves an existing channel and starts the server. It keeps the two most recent installer backups in `~/.local/share/novel-reader-installer/`. Full device upgrade and rollback acceptance is pending.
+
+<!-- library-api:start -->
+## Library API
+
+Create a token per agent in **Settings → Library access tokens**. Each token is read-only by default and limited to its account. It is shown once and can be revoked in Settings. Inject `YOUCE_TOKEN` from a secret manager. Keep it out of URLs, code and logs. Use HTTPS across devices.
+
+This Bash example queries the local library with `Authorization: Bearer <token>`. No cookies are required.
+
+```bash
+youce_api() {
+  printf 'Authorization: Bearer %s\n' "${YOUCE_TOKEN:?Set YOUCE_TOKEN}" |
+    curl -fsS -H @- "http://127.0.0.1:8080/api/$1" "${@:2}"
+}
+youce_api 'books?page=1'
+youce_api books -G --data-urlencode 'tag=Travel'
+```
+
+| Action | Endpoint under `/api/` | Input or result |
+| --- | --- | --- |
+| Search | `GET books` | Search with `q` and optional `field` of `title`, `author` or `tag`. Returns `books`, `total` and `page`, starting at page 1 with 24 books per page |
+| Details | `GET books/{id}` | Includes title, author, tag names in `tags` and `version` |
+| Read | `GET books/{id}/chapters`, `GET books/{id}/chapter/{chapterId}` | Get chapter IDs, then fetch paragraphs by chapter ID |
+| Import | `POST books` | Send one TXT or EPUB up to 50 MiB as multipart field `file`. Use the returned `job` to poll `GET jobs?id={job}`. In the result array, `book` is the book ID when `status=done` |
+| Update | `PATCH books/{id}` | JSON such as `{"title":"Example","author":"Example author"}`. Omit `tags` to keep existing tags |
+| Edit text | `POST books/{id}/edit` | JSON such as `{"op":"save-paragraph","version":1,"chapter":"chapter-id","paragraph":"paragraph-id","text":"Example"}`. Use the latest version and IDs |
+| Delete | `DELETE books/{id}` | Deletes the entire book. Check the ID and title first |
+
+Imports and edits require **Allow imports and edits**. Deletion separately requires **Allow book deletion**.
+
+**Tags on one book** · Repeat `tag` for exact matches. All must match by default. Use `match=any` for alternatives. Read the book first, add, rename or remove names locally, then PATCH the **entire array**, e.g. `{"tags":["Travel","Essays"]}`. Sending `{"tags":[]}` clears that book’s tags. Avoid concurrent edits and read back the result.
+
+**Account tag catalog** · In rc9, Bearer requests to `/api/tags` return 403. Assigning a tag to one book does not create a catalog entry. Create, rename or delete tags in the personal tags screen and assign them by name.
+
+Errors include `error`. Check the token for `401`, permissions and HTTPS for `403`, account and ID for `404`. On `409`, read again and resolve the conflict.
+<!-- library-api:end -->
 
 ## Publication and limits
 
