@@ -10,15 +10,15 @@
 
 <!-- downloads:start -->
 
-**[0.19.0-rc7 · 预览版](https://github.com/kalenty/novel-reader-packages/releases/tag/testing-0.19.0-rc7-71ae03f9158d)**
+**[0.19.0-rc8 · 预览版](https://github.com/kalenty/novel-reader-packages/releases/tag/testing-0.19.0-rc8-f08912423cc7)**
 
 | 平台 | 下载 | 启动方式 |
 | --- | --- | --- |
-| Windows x64 | [youce-windows-amd64.zip](https://github.com/kalenty/novel-reader-packages/releases/download/testing-0.19.0-rc7-71ae03f9158d/youce-windows-amd64.zip) | `Youce.cmd` |
-| Linux x64 | [youce-linux-amd64.tar.gz](https://github.com/kalenty/novel-reader-packages/releases/download/testing-0.19.0-rc7-71ae03f9158d/youce-linux-amd64.tar.gz) | `./youce` |
-| Linux ARM64 | [youce-linux-arm64.tar.gz](https://github.com/kalenty/novel-reader-packages/releases/download/testing-0.19.0-rc7-71ae03f9158d/youce-linux-arm64.tar.gz) | `./youce` |
+| Windows x64 | [youce-windows-amd64.zip](https://github.com/kalenty/novel-reader-packages/releases/download/testing-0.19.0-rc8-f08912423cc7/youce-windows-amd64.zip) | `Youce.cmd` |
+| Linux x64 | [youce-linux-amd64.tar.gz](https://github.com/kalenty/novel-reader-packages/releases/download/testing-0.19.0-rc8-f08912423cc7/youce-linux-amd64.tar.gz) | `./youce` |
+| Linux ARM64 | [youce-linux-arm64.tar.gz](https://github.com/kalenty/novel-reader-packages/releases/download/testing-0.19.0-rc8-f08912423cc7/youce-linux-arm64.tar.gz) | `./youce` |
 
-[SHA256SUMS](https://github.com/kalenty/novel-reader-packages/releases/download/testing-0.19.0-rc7-71ae03f9158d/SHA256SUMS) · [SHA256SUMS.asc](https://github.com/kalenty/novel-reader-packages/releases/download/testing-0.19.0-rc7-71ae03f9158d/SHA256SUMS.asc)
+[SHA256SUMS](https://github.com/kalenty/novel-reader-packages/releases/download/testing-0.19.0-rc8-f08912423cc7/SHA256SUMS) · [SHA256SUMS.asc](https://github.com/kalenty/novel-reader-packages/releases/download/testing-0.19.0-rc8-f08912423cc7/SHA256SUMS.asc)
 
 <!-- downloads:end -->
 
