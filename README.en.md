@@ -105,7 +105,14 @@ Imports and edits require **Allow imports and edits**. Deletion separately requi
 
 **Tags on one book** · Repeat `tag` for exact matches. All must match by default. Use `match=any` for alternatives. Read the book first, add, rename or remove names locally, then PATCH the **entire array**, e.g. `{"tags":["Travel","Essays"]}`. Sending `{"tags":[]}` clears that book’s tags. Avoid concurrent edits and read back the result.
 
-**Account tag catalog** · In rc9, Bearer requests to `/api/tags` return 403. Assigning a tag to one book does not create a catalog entry. Create, rename or delete tags in the personal tags screen and assign them by name.
+**Account tag catalog (rc10 and later)** · All tokens can list tags. Creating, renaming and deleting tags require the separate **Manage personal tags** permission. Existing tokens gain no write access. Assigning tags to one book still requires **Allow imports and edits**. These endpoints return 403 for Bearer tokens in rc9.
+
+| Method | Endpoint | Request or result |
+| --- | --- | --- |
+| GET | `/api/tags` | Returns `[{"id":"example-id","name":"Travel"}]` |
+| POST | `/api/tags` | `{"name":"Travel"}`. List tags again to get the ID |
+| PUT | `/api/tags` | `{"id":"example-id","name":"Trips"}`. Updates the tag on linked books |
+| DELETE | `/api/tags` | `{"id":"example-id"}`. Removes the tag from linked books and keeps the books |
 
 Errors include `error`. Check the token for `401`, permissions and HTTPS for `403`, account and ID for `404`. On `409`, read again and resolve the conflict.
 <!-- library-api:end -->
