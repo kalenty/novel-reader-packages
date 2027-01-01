@@ -1,12 +1,12 @@
 {
-    "version": "0.19.0-rc13",
+    "version": "0.19.0-rc14",
     "description": "Youce local TXT and EPUB reader",
     "homepage": "https://github.com/kalenty/novel-reader-packages",
     "license": "Proprietary",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/kalenty/novel-reader-packages/releases/download/testing-0.19.0-rc13-e55be6145ea0/youce-windows-amd64.zip",
-            "hash": "7de669fc24c60d2549433a7d28061254ff3c3885dab626c0a593dfb4ed42c33e"
+            "url": "https://github.com/kalenty/novel-reader-packages/releases/download/testing-0.19.0-rc14-a19db0d57e39/youce-windows-amd64.zip",
+            "hash": "48ce043d1832f53cbdcaf221d68500156f6afa081cae94a921035167e36ee45c"
         }
     },
     "bin": [
