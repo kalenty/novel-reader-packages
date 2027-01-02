@@ -1,0 +1,13 @@
+{
+  "tag": "testing-0.19.0-rc15-437ff004c753",
+  "sha256": "4cc6f27d828eb80c6f61d1e20560bc7e48649bc96791b716c94a8ca0b41faaaa",
+  "primaryFingerprint": "4A5257DA36C1DD201DD5725A7D02DF8EE817027D",
+  "channel": "testing",
+  "applicationVersion": "0.19.0-rc15",
+  "sourceSha256": "ac2de93e5ff1f2f566cc6b4e02809068b506960fa0ec01816cde0212805ee8bb",
+  "sourceCommit": "437ff004c753477ebfa5d1fdd16d237fb26a645d",
+  "packageSha256": "8105bfdda38b80e692f3727a8d48e65986e9ab6706b17e18679cf36313fa59b3",
+  "packageVersion": "0.19.0~rc15",
+  "notes": "testing-0.19.0-rc15-437ff004c753\n[\"管理员可在设置中创建、停用和恢复普通账号。停用会注销该账号的网页会话，书库保留。\",\"退出登录时清理书架和搜索状态，切换账号后阻止旧标签页以新账号提交操作。\",\"优化登录、打开书籍和切换阅读与编辑页面时的过渡，目录移至阅读工具栏首位。\",\"书籍详情默认只显示本书已有标签，点加号可选其他标签。阅读状态移入书籍资料。\",\"服务失联时，点顶栏红点可查看状态，恢复连接后红点自动消失。改善部分移动浏览器的返回体验。\"]",
+  "notesSignature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQTKtaI12xvtQcRq7006/DRbH4bc1wUCazi5OAAKCRA6/DRbH4bc\n1xjPAQDKD6/kkJ8lsoavJElIkP2+HfhFdqtCIfV84SUbboTO4QD/b24zvRCTdbGS\ngcwvG2dR9D71wf+fZ8wqe2SL/086hQE=\n=fZE4\n-----END PGP SIGNATURE-----\n"
+}
