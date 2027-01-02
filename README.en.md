@@ -10,15 +10,15 @@ Read TXT and EPUB books in your browser with a library stored on your device. Se
 
 <!-- downloads:start -->
 
-**[0.19.0-rc14 · Preview](https://github.com/kalenty/novel-reader-packages/releases/tag/testing-0.19.0-rc14-a19db0d57e39)**
+**[0.19.0-rc15 · Preview](https://github.com/kalenty/novel-reader-packages/releases/tag/testing-0.19.0-rc15-437ff004c753)**
 
 | Platform | Download | Start |
 | --- | --- | --- |
-| Windows x64 | [youce-windows-amd64.zip](https://github.com/kalenty/novel-reader-packages/releases/download/testing-0.19.0-rc14-a19db0d57e39/youce-windows-amd64.zip) | `Youce.cmd` |
-| Linux x64 | [youce-linux-amd64.tar.gz](https://github.com/kalenty/novel-reader-packages/releases/download/testing-0.19.0-rc14-a19db0d57e39/youce-linux-amd64.tar.gz) | `./youce` |
-| Linux ARM64 | [youce-linux-arm64.tar.gz](https://github.com/kalenty/novel-reader-packages/releases/download/testing-0.19.0-rc14-a19db0d57e39/youce-linux-arm64.tar.gz) | `./youce` |
+| Windows x64 | [youce-windows-amd64.zip](https://github.com/kalenty/novel-reader-packages/releases/download/testing-0.19.0-rc15-437ff004c753/youce-windows-amd64.zip) | `Youce.cmd` |
+| Linux x64 | [youce-linux-amd64.tar.gz](https://github.com/kalenty/novel-reader-packages/releases/download/testing-0.19.0-rc15-437ff004c753/youce-linux-amd64.tar.gz) | `./youce` |
+| Linux ARM64 | [youce-linux-arm64.tar.gz](https://github.com/kalenty/novel-reader-packages/releases/download/testing-0.19.0-rc15-437ff004c753/youce-linux-arm64.tar.gz) | `./youce` |
 
-[SHA256SUMS](https://github.com/kalenty/novel-reader-packages/releases/download/testing-0.19.0-rc14-a19db0d57e39/SHA256SUMS) · [SHA256SUMS.asc](https://github.com/kalenty/novel-reader-packages/releases/download/testing-0.19.0-rc14-a19db0d57e39/SHA256SUMS.asc)
+[SHA256SUMS](https://github.com/kalenty/novel-reader-packages/releases/download/testing-0.19.0-rc15-437ff004c753/SHA256SUMS) · [SHA256SUMS.asc](https://github.com/kalenty/novel-reader-packages/releases/download/testing-0.19.0-rc15-437ff004c753/SHA256SUMS.asc)
 
 <!-- downloads:end -->
 

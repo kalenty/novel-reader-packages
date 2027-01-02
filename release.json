@@ -1,20 +1,20 @@
 {
-  "tag": "testing-0.19.0-rc14-a19db0d57e39",
-  "sha256": "11693e0c74ff5dc815dc54ef3200c156c31d26ac344c6329e9ba5e796cee91a6",
+  "tag": "testing-0.19.0-rc15-437ff004c753",
+  "sha256": "9ac9d7b71c75c5b94cb366d2f1d8efeba61673baa561038f1a4a5406aa59985f",
   "primaryFingerprint": "4A5257DA36C1DD201DD5725A7D02DF8EE817027D",
   "channel": "testing",
-  "applicationVersion": "0.19.0-rc14",
-  "sourceSha256": "e383eb7b493c767082d80eebadb7e942d99789366c0847379aac82ccd5e6de26",
-  "sourceCommit": "a19db0d57e399175265c29a56744f8d0d01bfffc",
-  "packageSha256": "53e1920154adf0171e8ff3ddba6f12af66b2c48339a7eecfec83e679c43dea5a",
-  "packageVersion": "0.19.0~rc14",
-  "notes": "testing-0.19.0-rc14-a19db0d57e39\n[\"\u4fee\u590d\u4e66\u5e93\u4ee4\u724c\u65e0\u6cd5\u9884\u89c8\u5bfc\u5165\u7684\u95ee\u9898\u3002\u5df2\u6709\u5bfc\u5165\u4e0e\u7f16\u8f91\u6743\u9650\u7684\u4ee4\u724c\u53ef\u5728\u5bfc\u5165\u524d\u67e5\u91cd\uff0c\u4e5f\u53ef\u91cd\u8bd5\u672c\u8d26\u53f7\u7684\u5931\u8d25\u4efb\u52a1\u3002\",\"\u9009\u62e9\u7a0d\u540e\u66f4\u65b0\u540e\uff0c\u4e66\u67b6\u66f4\u591a\u548c\u8bbe\u7f6e\u5165\u53e3\u4fdd\u7559\u7ea2\u70b9\u3002\u8f83\u957f\u7684\u66f4\u65b0\u5185\u5bb9\u53ef\u5355\u72ec\u6eda\u52a8\uff0c\u64cd\u4f5c\u6309\u94ae\u59cb\u7ec8\u53ef\u89c1\u3002\",\"\u7edf\u4e00\u9605\u8bfb\u5de5\u5177\u680f\u3001\u76ee\u5f55\u3001\u5b57\u4f53\u548c\u6392\u7248\u9762\u677f\u7684\u5e95\u8272\u3002\u5b57\u4f53\u52a0\u8f7d\u72b6\u6001\u79fb\u5165\u6807\u9898\u680f\uff0c\u51cf\u5c11\u5217\u8868\u8df3\u52a8\u3002\",\"\u539f\u6587\u4ef6\u540d\u79fb\u5230\u4e66\u540d\u4e0b\u65b9\uff0c\u652f\u6301\u957f\u6587\u4ef6\u540d\u6362\u884c\u3002\u70b9\u7528\u4f5c\u4e66\u540d\u5373\u53ef\u586b\u5165\uff0c\u4fdd\u5b58\u540e\u751f\u6548\u3002\"]",
-  "notesSignature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQTKtaI12xvtQcRq7006/DRbH4bc1wUCazg7tQAKCRA6/DRbH4bc\n1/huAQDBRX0n+57ApHnV87nBAnRDD0h0tFcrmM/6y3C8OHrsHAEAl2tcjHcTl0il\n2N5rrl1jEyBAZ7mGYNR0DYddeSACCAs=\n=OAk3\n-----END PGP SIGNATURE-----\n",
+  "applicationVersion": "0.19.0-rc15",
+  "sourceSha256": "ac2de93e5ff1f2f566cc6b4e02809068b506960fa0ec01816cde0212805ee8bb",
+  "sourceCommit": "437ff004c753477ebfa5d1fdd16d237fb26a645d",
+  "packageSha256": "8105bfdda38b80e692f3727a8d48e65986e9ab6706b17e18679cf36313fa59b3",
+  "packageVersion": "0.19.0~rc15",
+  "notes": "testing-0.19.0-rc15-437ff004c753\n[\"\u7ba1\u7406\u5458\u53ef\u5728\u8bbe\u7f6e\u4e2d\u521b\u5efa\u3001\u505c\u7528\u548c\u6062\u590d\u666e\u901a\u8d26\u53f7\u3002\u505c\u7528\u4f1a\u6ce8\u9500\u8be5\u8d26\u53f7\u7684\u7f51\u9875\u4f1a\u8bdd\uff0c\u4e66\u5e93\u4fdd\u7559\u3002\",\"\u9000\u51fa\u767b\u5f55\u65f6\u6e05\u7406\u4e66\u67b6\u548c\u641c\u7d22\u72b6\u6001\uff0c\u5207\u6362\u8d26\u53f7\u540e\u963b\u6b62\u65e7\u6807\u7b7e\u9875\u4ee5\u65b0\u8d26\u53f7\u63d0\u4ea4\u64cd\u4f5c\u3002\",\"\u4f18\u5316\u767b\u5f55\u3001\u6253\u5f00\u4e66\u7c4d\u548c\u5207\u6362\u9605\u8bfb\u4e0e\u7f16\u8f91\u9875\u9762\u65f6\u7684\u8fc7\u6e21\uff0c\u76ee\u5f55\u79fb\u81f3\u9605\u8bfb\u5de5\u5177\u680f\u9996\u4f4d\u3002\",\"\u4e66\u7c4d\u8be6\u60c5\u9ed8\u8ba4\u53ea\u663e\u793a\u672c\u4e66\u5df2\u6709\u6807\u7b7e\uff0c\u70b9\u52a0\u53f7\u53ef\u9009\u5176\u4ed6\u6807\u7b7e\u3002\u9605\u8bfb\u72b6\u6001\u79fb\u5165\u4e66\u7c4d\u8d44\u6599\u3002\",\"\u670d\u52a1\u5931\u8054\u65f6\uff0c\u70b9\u9876\u680f\u7ea2\u70b9\u53ef\u67e5\u770b\u72b6\u6001\uff0c\u6062\u590d\u8fde\u63a5\u540e\u7ea2\u70b9\u81ea\u52a8\u6d88\u5931\u3002\u6539\u5584\u90e8\u5206\u79fb\u52a8\u6d4f\u89c8\u5668\u7684\u8fd4\u56de\u4f53\u9a8c\u3002\"]",
+  "notesSignature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQTKtaI12xvtQcRq7006/DRbH4bc1wUCazi5OAAKCRA6/DRbH4bc\n1xjPAQDKD6/kkJ8lsoavJElIkP2+HfhFdqtCIfV84SUbboTO4QD/b24zvRCTdbGS\ngcwvG2dR9D71wf+fZ8wqe2SL/086hQE=\n=fZE4\n-----END PGP SIGNATURE-----\n",
   "desktop": {
-    "youce-windows-amd64.zip": "48ce043d1832f53cbdcaf221d68500156f6afa081cae94a921035167e36ee45c",
-    "youce-linux-amd64.tar.gz": "b1f75393d2c011280bb22e80b15cded859285e433b4ebf9964de6ad88819f3d1",
-    "youce-linux-arm64.tar.gz": "eca3e427f27e8c7ac23e317dbfdd5b86f45d4cd27a483484e05e942fc4a77c3e"
+    "youce-windows-amd64.zip": "0ad99fbf26359fffa2f6eed9ede5bc129b5d953257adb52c9192f3efaf9f2862",
+    "youce-linux-amd64.tar.gz": "6f2dcaf15248ec8412217dde437b41d7f975c3732268be1e7634ec2bd3ae514a",
+    "youce-linux-arm64.tar.gz": "7dad242731be9f325a142175922ae5df4c66560a31380930c075dcee888d8029"
   },
-  "sourceBundleSha256": "02e83de8fb5db0661415266c9f9394ef9d421697096e7d0c58410d231c37c27c",
-  "inboxCommit": "2231983db8817c03477c0dbcee031a0a397cca1a"
+  "sourceBundleSha256": "4cc6f27d828eb80c6f61d1e20560bc7e48649bc96791b716c94a8ca0b41faaaa",
+  "inboxCommit": "b556661e79b4bf954ab095731343943a96dcfc6c"
 }
